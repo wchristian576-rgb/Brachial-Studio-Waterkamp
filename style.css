@@ -351,3 +351,11 @@ body:has(.intro-player:not([hidden])){padding-bottom:110px}
 .meloglow-chat button:disabled{opacity:.5;cursor:wait}
 @media(max-width:760px){.meloglow-lounge{grid-template-columns:1fr;gap:20px}.meloglow-lounge .meloglow-image{max-height:360px}.meloglow-chat{padding:22px}.meloglow-chat h3{font-size:24px}}
 @media(max-width:380px){.meloglow-chat{padding:18px}.meloglow-chat-compose{flex-wrap:wrap}.meloglow-chat-compose .button{width:100%}}
+
+/* The original photograph remains the fallback; only the portrait is deformed. */
+.meloglow-art{position:relative;overflow:hidden;background:#000}
+.meloglow-art canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 36%;pointer-events:none}
+.meloglow-art canvas[hidden],.meloglow-motion-toggle[hidden]{display:none}
+.meloglow-motion-toggle{position:absolute;right:10px;bottom:10px;z-index:1;border:1px solid #ffffff45;border-radius:5px;padding:8px 10px;background:#090909d9;color:#eee;font:inherit;font-size:10px;line-height:1.4;cursor:pointer}
+.meloglow-motion-toggle:hover{background:#282020}
+.meloglow-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:-4px}

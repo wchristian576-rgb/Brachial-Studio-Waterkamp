@@ -14,9 +14,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/christian-studio.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=20261129-meloglow-radio">
+  <link rel="stylesheet" href="style.css?v=20261129-portrait">
   <script src="script.js?v=20261129-meloglow-radio" defer></script>
-  <script src="meloglow-player.js?v=20261129-radio-inline" defer></script>
+  <script src="meloglow-portrait.js?v=20261129-portrait" defer></script>
+  <script src="meloglow-player.js?v=20261129-portrait" defer></script>
   <script src="meloglow-presence-config.js?v=20261129-meloglow-radio" defer></script>
   <script src="meloglow-presence.js?v=20261129-meloglow-radio" defer></script>
   <script src="meloglow-chat.js?v=20261129-meloglow-radio" defer></script>
@@ -159,7 +160,10 @@
 
         <div class="meloglow-lounge">
         <section class="meloglow-player" id="meloglow-radio" aria-labelledby="meloglow-title">
-          <img class="meloglow-image" src="assets/meloglow-radio.jpg" alt="Melo Glow – Porträt und Logo von Brachial Studio Waterkamp" loading="lazy">
+          <div class="meloglow-art"><img class="meloglow-image" src="assets/meloglow-radio.jpg" alt="Melo Glow – Porträt und Logo von Brachial Studio Waterkamp" loading="lazy">
+            <canvas id="meloglow-portrait" aria-hidden="true" hidden></canvas>
+            <button type="button" class="meloglow-motion-toggle" id="meloglow-motion-toggle" aria-pressed="false" hidden>Animation pausieren</button>
+          </div>
           <div class="meloglow-content" id="webradio" tabindex="-1">
             <p class="eyebrow"><span class="live-dot"></span> BRACHIAL STUDIO WATERKAMP</p>
             <h3 id="meloglow-title">Melo Glow Brachial Radio</h3>
@@ -170,7 +174,7 @@
             </div>
             <p class="meloglow-note" id="meloglow-notice">Mit „Radio starten“ verbindest du dich mit dem Radioanbieter. Dabei werden deine IP-Adresse und technische Verbindungsdaten übermittelt. Das Studio-Intro endet beim Radiostart. <a href="datenschutz.html#radio">Mehr zum Datenschutz</a></p>
             <div class="meloglow-actions"><button class="button button-primary" id="meloglow-toggle" type="button" aria-describedby="meloglow-notice" aria-controls="meloglow-audio" hidden>Radio starten</button></div>
-            <audio id="meloglow-audio" controls preload="none" aria-label="Melo Glow Brachial Radio" hidden></audio>
+            <audio id="meloglow-audio" crossorigin="anonymous" controls preload="none" aria-label="Melo Glow Brachial Radio" hidden></audio>
             <p class="meloglow-status" id="meloglow-status" role="status" aria-live="polite">Das Radio ist ausgeschaltet.</p>
             <noscript><p class="meloglow-note">Zum Anhören aktiviere bitte JavaScript in deinem Browser.</p></noscript>
 

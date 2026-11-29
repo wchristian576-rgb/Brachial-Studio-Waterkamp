@@ -6,7 +6,25 @@
   const status = document.querySelector('#meloglow-status');
   if (!audio || !button || !status) return;
 
-  const stream = 'https://electronic.ai-onair.com/radio.mp3';
+  const stream = 'https://electronic.ai-onair.com/listen/electronic/radio.mp3';
+  let analysis;
+  async function prepareAnalysis() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!analysis) {
+      const context = new AudioContext();
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.4;
+      const source = context.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(context.destination);
+      analysis = { context, analyser };
+      window.MELOGLOW_AUDIO_ANALYSIS = analysis;
+    }
+    if (analysis.context.state === 'suspended') await analysis.context.resume();
+  }
+
   let connected = false;
   let attempt = 0;
   button.hidden = false;
@@ -36,6 +54,8 @@
     button.textContent = 'Radio trennen';
     status.textContent = 'Radio wird geladen …';
     try {
+      await prepareAnalysis();
+      if (!connected || currentAttempt !== attempt) return;
       await audio.play();
     } catch {
       if (connected && currentAttempt === attempt) {

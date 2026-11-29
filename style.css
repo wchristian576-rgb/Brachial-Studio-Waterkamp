@@ -291,3 +291,19 @@ body:has(.intro-player:not([hidden])){padding-bottom:110px}
 .meloglow-player audio{display:block;width:100%;max-width:100%;margin-top:16px}
 .meloglow-status{font-size:12px;line-height:1.7;color:#c5c5c9;margin-top:12px;min-height:1.7em}
 @media(max-width:480px){.meloglow-content{padding:18px}.meloglow-actions{align-items:stretch;flex-direction:column}.meloglow-actions .button{width:100%}}
+
+/* Voluntary support: no external resources are loaded by this section. */
+.meloglow-support{margin-top:30px;padding:28px 22px 23px;border:1px solid #ed302d66;border-radius:12px;background:radial-gradient(ellipse at top,#ed302d17,transparent 75%),#161112;text-align:center}
+.meloglow-support-kicker{font-size:10px!important;letter-spacing:1.4px;font-weight:700;color:#ffaaa6!important}
+.meloglow-support h4{font-size:clamp(23px,4vw,31px);line-height:1.25;letter-spacing:normal;margin:12px 0}
+.meloglow-support>p{max-width:600px;margin:0 auto;color:#c6bfc1;font-size:13px;line-height:1.8}
+.meloglow-support-action{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.meloglow-support-arrow{width:84px;height:90px;fill:none;stroke:#ff4a43;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;animation:meloglow-support-point 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 9px #ed302d33)}
+.meloglow-support-button{min-height:56px;max-width:100%;padding:16px 26px;font-size:15px;border-radius:6px;box-shadow:0 6px 24px #ed302d26;white-space:normal;overflow-wrap:anywhere}
+.meloglow-support-button>span{font-size:21px;line-height:1}
+.meloglow-support .meloglow-support-footnote{font-size:10px;color:#aa989c;margin-top:15px}
+@keyframes meloglow-support-point{0%,100%{transform:translateY(-6px)}50%{transform:translateY(7px)}}
+@media(max-width:480px){.meloglow-support{padding:23px 14px}.meloglow-support-button{width:100%;padding-inline:14px;font-size:14px}.meloglow-support>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.meloglow-support-arrow{animation:none;transform:none}}
+
+.meloglow-support:hover .meloglow-support-arrow,.meloglow-support:focus-within .meloglow-support-arrow{animation-play-state:paused}

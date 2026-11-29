@@ -19,12 +19,50 @@
   let lastEnergy = 0;
   let lastBeat = 0;
   let samples;
-  let gl, program, poseLocation;
+  let gl, program, poseLocation, grooveLocation;
+  let beatPeriod = 0.5;
+  let danceClock = 0;
+  // Hand-sampled head, shoulders and hip landmarks from the first 2.5 seconds
+  // of the supplied Motoki clip (180px-wide reference frames, every 0.25s).
+  // Adapting these relative motions to a seated portrait keeps the original face.
+  const landmarks = [
+    [87, 81, 73, 124, 133, 131, 88, 263, 198],
+    [90, 75, 75, 118, 143, 127, 86, 267, 168],
+    [87, 74, 74, 118, 139, 119, 91, 266, 184],
+    [86, 77, 64, 121, 135, 121, 94, 264, 170],
+    [87, 77, 68, 119, 134, 117, 97, 265, 172],
+    [87, 75, 67, 116, 140, 129, 95, 261, 199],
+    [84, 78, 62, 115, 136, 130, 95, 259, 173],
+    [87, 78, 65, 116, 142, 123, 95, 258, 161],
+    [84, 75, 65, 115, 142, 119, 98, 259, 154],
+    [83, 78, 60, 115, 140, 124, 95, 259, 82]
+  ];
+  const dance = landmarks.map(([hx, hy, lx, ly, rx, ry, hipx, hipy, hand]) => [
+    (hx - hipx + 6) * 2.4,
+    Math.atan2(ry - ly, rx - lx) - 0.075,
+    ((ly + ry) / 2 - hipy + 140) * 0.7,
+    (180 - hand) * 0.10
+  ]);
+  function referencePose(phase) {
+    const position = ((phase % 1) + 1) % 1 * dance.length;
+    const index = Math.floor(position);
+    const t = position - index;
+    const row = offset => dance[(index + offset + dance.length) % dance.length];
+    return row(0).map((_, channel) => {
+      const p0 = row(-1)[channel], p1 = row(0)[channel], p2 = row(1)[channel], p3 = row(2)[channel];
+      return 0.5 * ((2*p1) + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t*t + (-p0+3*p1-3*p2+p3)*t*t*t);
+    });
+  }
   const motion = {
     angle: { value: 0, velocity: 0 },
     nod: { value: 0, velocity: 0 },
     shoulders: { value: 0, velocity: 0 },
-    tuck: { value: 0, velocity: 0 }
+    tuck: { value: 0, velocity: 0 },
+    lean: { value: 0, velocity: 0 },
+    sway: { value: 0, velocity: 0 },
+    roll: { value: 0, velocity: 0 },
+    hands: { value: 0, velocity: 0 },
+    danceMix: { value: 0, velocity: 0 }
   };
 
   // A critically damped spring keeps both position and velocity continuous,
@@ -104,6 +142,9 @@
     const onset = energy > average * 1.10 + 0.015 && energy > lastEnergy + 0.012;
     if (onset && energy > 0.16 && now - lastBeat > 230) {
       pulse = Math.min(1, 0.55 + (energy - average) * 3);
+      const interval = (now - lastBeat) / 1000;
+      if (interval > 0.28 && interval < 0.85) beatPeriod += (interval - beatPeriod) * 0.2;
+      danceClock += (Math.round(danceClock) - danceClock) * 0.1;
       lastBeat = now;
     }
     average += (energy - average) * (1 - Math.exp(-dt / 0.7));
@@ -119,17 +160,25 @@
     const t = now / 1000;
     const beat = bassPulse(now, dt);
     const playing = !audio.paused && !audio.ended && !audio.muted && audio.volume > 0 && audio.readyState >= 3;
+    const mix = follow(motion.danceMix, playing ? 1 : 0, dt, 5);
+    danceClock += dt / beatPeriod * mix;
+    const [sway, roll, bounce, hands] = referencePose(danceClock / 5);
     // One unhurried, downward head tilt every 19 seconds while waiting.
     const idleTime = t % 19;
     const idle = !playing && idleTime > 9 && idleTime < 15 ? Math.sin((idleTime - 9) / 6 * Math.PI) ** 2 : 0;
-    const angle = follow(motion.angle, idle * 0.06 + Math.sin(t * 0.65) * 0.003 + beat * 0.035, dt, 15);
-    const nod = follow(motion.nod, idle * 10 + beat * 32, dt, 18);
-    const shoulders = follow(motion.shoulders, Math.sin(t * 1.4) * 1.3 + beat * 5, dt, 8);
+    const angle = follow(motion.angle, idle * 0.06 + Math.sin(t * 0.65) * 0.003 + beat * 0.025 - roll * 0.3 * mix, dt, 15);
+    const nod = follow(motion.nod, idle * 10 + beat * 29 + (12 + bounce * 0.8) * mix, dt, 18);
+    const shoulders = follow(motion.shoulders, Math.sin(t * 1.4) * 1.3 + beat * 4 + bounce * mix, dt, 8);
     const tuck = follow(motion.tuck, idle * 0.012 + beat * 0.04, dt, 18);
+    const lean = follow(motion.lean, (sway * 0.001 + roll * 0.12) * mix, dt, 11);
+    const side = follow(motion.sway, sway * mix, dt, 12);
+    const shoulderRoll = follow(motion.roll, roll * 85 * mix, dt, 12);
+    const handGesture = follow(motion.hands, hands * mix, dt, 9);
     gl.useProgram(program);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4f(poseLocation, angle, nod, shoulders, tuck);
+    gl.uniform4f(grooveLocation, lean, side, shoulderRoll, handGesture);
     gl.drawArrays(gl.TRIANGLES, 0, 42 * 28 * 6);
   }
 
@@ -153,6 +202,7 @@
         attribute vec2 uv;
         varying vec2 texCoord;
         uniform vec4 pose;
+        uniform vec4 groove;
         void main() {
           texCoord = uv;
           vec2 p = uv * vec2(1672.0, 941.0);
@@ -166,6 +216,20 @@
           turned.y *= 1.0 - pose.w;
           p += (turned - local + vec2(0.0, pose.y)) * head;
           p.y += shoulders * pose.z;
+          // A waist pivot, alternating shoulder roll and small forearm follow
+          // reproduce the reference groove without pulling the seated hands apart.
+          float body = rightSide * (1.0 - smoothstep(700.0, 941.0, p.y));
+          vec2 waist = vec2(1160.0, 780.0);
+          vec2 torso = p - waist;
+          float bc = cos(groove.x), bs = sin(groove.x);
+          vec2 leaned = vec2(bc*torso.x-bs*torso.y, bs*torso.x+bc*torso.y);
+          p += (leaned-torso+vec2(groove.y, 0.0)) * body;
+          float across = clamp((uv.x*1672.0-1160.0)/300.0, -1.0, 1.0);
+          p.y += across * groove.z * shoulders;
+          float armHeight = smoothstep(450.0, 590.0, uv.y*941.0) * (1.0-smoothstep(780.0,930.0,uv.y*941.0));
+          float leftArm = exp(-pow((uv.x*1672.0-900.0)/110.0,2.0));
+          float rightArm = exp(-pow((uv.x*1672.0-1430.0)/110.0,2.0));
+          p.y += (leftArm-rightArm) * armHeight * groove.w * rightSide;
           gl_Position = vec4(p.x/836.0 - 1.0, 1.0 - p.y/470.5, 0.0, 1.0);
         }
       `));
@@ -197,6 +261,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
       poseLocation = gl.getUniformLocation(program, 'pose');
+      grooveLocation = gl.getUniformLocation(program, 'groove');
       ready = true;
       updateButton();
       toggle.hidden = false;

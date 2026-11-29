@@ -320,3 +320,34 @@ body:has(.intro-player:not([hidden])){padding-bottom:110px}
 
 .meloglow-listeners{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:13px 15px;margin:18px 0;border:1px solid #ed302d40;border-radius:8px;background:#ed302d0b;color:#fff;font-size:14px}
 .meloglow-listeners small{flex-basis:100%;font-size:10px;line-height:1.6;color:#aaa4a6}
+
+.meloglow-lounge{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin:56px auto 0;max-width:1100px}
+.meloglow-lounge>.meloglow-player{margin:0;max-width:none;min-width:0}
+.meloglow-lounge .meloglow-image{max-height:310px;object-fit:cover;object-position:center 36%}
+.meloglow-chat{min-width:0;padding:26px;border:1px solid #343030;border-radius:16px;background:radial-gradient(ellipse at top right,#ed302d12,transparent 65%),#101010}
+.meloglow-chat-header{padding-bottom:22px;border-bottom:1px solid #ffffff16;margin-bottom:22px}
+.meloglow-chat h3{font-size:clamp(22px,3vw,29px);line-height:1.25;letter-spacing:normal;margin:12px 0}
+.meloglow-chat-header>p:last-child{color:#bdb7b7;font-size:13px}
+.meloglow-chat label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.meloglow-chat input{display:block;width:100%;min-width:0;border:1px solid #494043;border-radius:6px;background:#1b181a;color:#fff;padding:12px;font-size:14px;line-height:1.5}
+.meloglow-chat-join>.button{width:100%;margin-top:14px;min-height:48px}
+#meloglow-chat-info{font-size:11px;line-height:1.8;color:#aaa4a6;margin-top:15px}
+.meloglow-chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#c6bfc1;margin-bottom:14px;overflow-wrap:anywhere}
+.meloglow-chat-toolbar button{border:1px solid #5b4646;border-radius:4px;background:none;padding:5px 9px;font-size:11px;flex-shrink:0}
+.meloglow-chat-feed{border:1px solid #ffffff14;border-radius:8px;background:#08090b;margin-bottom:16px}
+#meloglow-chat-empty{font-size:12px;color:#aaa4a6;text-align:center;padding:18px 14px}
+#meloglow-chat-messages{list-style:none;height:300px;overflow:auto;padding:12px;scrollbar-width:thin;overscroll-behavior:contain;overflow-wrap:anywhere}
+.meloglow-chat-message{padding:10px 12px;border:1px solid #ffffff0c;border-radius:6px;background:#191719;margin-bottom:10px}
+.meloglow-chat-message.is-own{background:#2b1517;border-color:#ed302d30}
+.meloglow-chat-message-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:5px}
+.meloglow-chat-message-head strong{color:#ffaba7;overflow-wrap:anywhere;min-width:0}
+.meloglow-chat-message-head time{font-size:10px;color:#aaa4a6;flex-shrink:0}
+.meloglow-chat-message>p{font-size:13px;line-height:1.65;white-space:pre-wrap}
+.meloglow-chat-compose{display:flex;gap:8px;align-items:stretch}
+.meloglow-chat-compose .button{padding:11px 15px;font-size:12px;min-height:46px;flex-shrink:0}
+.meloglow-chat-status{font-size:11px;line-height:1.7;color:#ffd2ce;margin-top:16px;min-height:1.7em}
+.meloglow-chat-rules{font-size:10px;line-height:1.8;color:#aaa4a6;margin-top:14px}
+.meloglow-chat-rules a{text-decoration:underline;text-underline-offset:3px}
+.meloglow-chat button:disabled{opacity:.5;cursor:wait}
+@media(max-width:760px){.meloglow-lounge{grid-template-columns:1fr;gap:20px}.meloglow-lounge .meloglow-image{max-height:360px}.meloglow-chat{padding:22px}.meloglow-chat h3{font-size:24px}}
+@media(max-width:380px){.meloglow-chat{padding:18px}.meloglow-chat-compose{flex-wrap:wrap}.meloglow-chat-compose .button{width:100%}}

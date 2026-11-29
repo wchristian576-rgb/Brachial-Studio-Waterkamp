@@ -71,6 +71,8 @@
       const client=window.supabase.createClient(config.url,config.publishableKey,{
         auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
       });
+      window.MELOGLOW_REALTIME_CLIENT=client;
+      window.dispatchEvent(new Event('meloglow:realtime-ready'));
       channel=client.channel(config.channel||'meloglow-radio-v1',{
         config:{presence:{key:crypto.randomUUID()}}
       });

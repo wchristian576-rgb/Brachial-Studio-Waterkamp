@@ -14,11 +14,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/christian-studio.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=20261129-presence">
-  <script src="script.js?v=20261129-presence" defer></script>
-  <script src="meloglow-player.js?v=20261129-presence" defer></script>
-  <script src="meloglow-presence-config.js?v=20261129-presence" defer></script>
-  <script src="meloglow-presence.js?v=20261129-presence" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261129-chat">
+  <script src="script.js?v=20261129-chat" defer></script>
+  <script src="meloglow-player.js?v=20261129-chat" defer></script>
+  <script src="meloglow-presence-config.js?v=20261129-chat" defer></script>
+  <script src="meloglow-presence.js?v=20261129-chat" defer></script>
+  <script src="meloglow-chat.js?v=20261129-chat" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LocalBusiness","name":"Brachial Studio Waterkamp","description":"Tonstudio für Musikproduktion, Recording, Mixing und Mastering in Siegen.","email":"wchristian576@gmail.com","founder":{"@type":"Person","name":"Christian Waterkamp"},"address":{"@type":"PostalAddress","streetAddress":"Am Schmiedeberg 22","postalCode":"57080","addressLocality":"Siegen","addressCountry":"DE"}}
   </script>
@@ -156,6 +157,7 @@
         </div>
         <p class="external-note">Die Release-Links öffnen YouTube in einem neuen Tab. Darunter findest du das Melo Glow Brachial beat Waterkamp Radio.</p>
 
+        <div class="meloglow-lounge">
         <section class="meloglow-player" id="meloglow-radio" aria-labelledby="meloglow-title">
           <img class="meloglow-image" src="assets/meloglow-radio.jpg" alt="Melo Glow – Porträt und Logo von Brachial Studio Waterkamp" loading="lazy">
           <div class="meloglow-content" id="webradio" tabindex="-1">
@@ -174,6 +176,27 @@
 
           </div>
         </section>
+        <aside class="meloglow-chat" id="meloglow-chat" aria-labelledby="meloglow-chat-title">
+          <header class="meloglow-chat-header"><p class="eyebrow"><span class="live-dot"></span> ZUSAMMEN HÖREN</p><h3 id="meloglow-chat-title">Melo Glow Live-Chat</h3><p>Musik an. Komm mit ins Gespräch.</p></header>
+          <form id="meloglow-chat-join" class="meloglow-chat-join">
+            <label for="meloglow-chat-name">Dein Anzeigename</label>
+            <input id="meloglow-chat-name" name="nickname" type="text" maxlength="24" required autocomplete="off" placeholder="Wie sollen wir dich nennen?" aria-describedby="meloglow-chat-info">
+            <button class="button button-primary" id="meloglow-chat-connect" type="submit">Chat betreten <span aria-hidden="true">→</span></button>
+            <p id="meloglow-chat-info">Öffentlicher Chat · Namen sind frei gewählt. Du siehst neue Nachrichten ab deinem Beitritt. Kein Nachrichtenarchiv auf dieser Homepage.</p>
+          </form>
+          <div id="meloglow-chat-room" hidden>
+            <div class="meloglow-chat-toolbar"><span id="meloglow-chat-identity"></span><button id="meloglow-chat-leave" type="button">Verlassen</button></div>
+            <div class="meloglow-chat-feed"><p id="meloglow-chat-empty">Noch ist es ruhig. Sag Hallo und starte das Gespräch!</p><ol id="meloglow-chat-messages" role="log" aria-label="Chatnachrichten" aria-live="polite" aria-relevant="additions" tabindex="0"></ol></div>
+            <form id="meloglow-chat-form">
+              <label for="meloglow-chat-text">Deine Nachricht</label>
+              <div class="meloglow-chat-compose"><input id="meloglow-chat-text" type="text" maxlength="300" required autocomplete="off" placeholder="Schreib etwas …" disabled><button class="button button-primary" id="meloglow-chat-send" type="submit" disabled>Senden</button></div>
+            </form>
+          </div>
+          <p class="meloglow-chat-status" id="meloglow-chat-status" role="status" aria-live="polite">Wähle einen Namen und sei dabei.</p>
+          <p class="meloglow-chat-rules">Bleib freundlich. Teile keine persönlichen Daten. <a href="datenschutz.html#live-chat">Datenschutz zum Chat</a></p>
+          <noscript><p class="meloglow-note">Für den Live-Chat muss JavaScript aktiviert sein.</p></noscript>
+        </aside>
+        </div>
 
       </div>
     </section>

@@ -22,7 +22,7 @@
     audio.removeAttribute('src');
     audio.load();
     audio.hidden = true;
-    button.textContent = 'HardBase.FM starten';
+    button.textContent = 'Radio starten';
     status.textContent = message;
   }
 
@@ -37,7 +37,7 @@
     audio.src = stream;
     audio.hidden = false;
     button.textContent = 'Radio trennen';
-    status.textContent = 'HardBase.FM wird geladen …';
+    status.textContent = 'Radio wird geladen …';
     try {
       await audio.play();
     } catch {
@@ -48,7 +48,7 @@
   });
 
   audio.addEventListener('playing', () => {
-    if (connected) status.textContent = 'HardBase.FM läuft. Viel Spaß beim Hören!';
+    if (connected) status.textContent = 'Melo Glow Brachial beat Waterkamp Radio läuft. Viel Spaß beim Hören!';
   });
   audio.addEventListener('waiting', () => {
     if (connected) status.textContent = 'Der Stream lädt nach …';

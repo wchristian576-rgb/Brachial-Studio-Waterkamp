@@ -10,10 +10,7 @@
   let connected = false;
   let attempt = 0;
   button.hidden = false;
-  document.querySelector('.meloglow-actions a')?.addEventListener('click', () => {
-    document.dispatchEvent(new Event('meloglow:start'));
-    if (connected) disconnect('Radio auf dieser Seite getrennt. Der separate Stream öffnet sich in einem neuen Tab.');
-  });
+
 
   function disconnect(message = 'Das Radio ist ausgeschaltet.') {
     connected = false;
@@ -42,7 +39,7 @@
       await audio.play();
     } catch {
       if (connected && currentAttempt === attempt) {
-        disconnect('Der Stream ist gerade nicht erreichbar. Versuche es erneut oder öffne ihn separat.');
+        disconnect('Der Stream ist gerade nicht erreichbar. Versuche es bitte erneut.');
       }
     }
   });
@@ -57,7 +54,7 @@
     if (connected) status.textContent = 'Radio pausiert. Mit ▶ fortsetzen oder mit „Radio trennen“ beenden.';
   });
   audio.addEventListener('error', () => {
-    if (connected) disconnect('Der Stream ist gerade nicht erreichbar. Versuche es erneut oder öffne ihn separat.');
+    if (connected) disconnect('Der Stream ist gerade nicht erreichbar. Versuche es bitte erneut.');
   });
   audio.addEventListener('ended', () => {
     if (connected) disconnect('Der Stream wurde beendet. Du kannst das Radio erneut starten.');

@@ -48,7 +48,7 @@
   });
 
   audio.addEventListener('playing', () => {
-    if (connected) status.textContent = 'Melo Glow Brachial beat Waterkamp Radio läuft. Viel Spaß beim Hören!';
+    if (connected) status.textContent = 'Melo Glow Brachial Radio läuft. Viel Spaß beim Hören!';
   });
   audio.addEventListener('waiting', () => {
     if (connected) status.textContent = 'Der Stream lädt nach …';

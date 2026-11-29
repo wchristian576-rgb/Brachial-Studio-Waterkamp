@@ -139,6 +139,8 @@
       }
     }
 
+    document.addEventListener('meloglow:start', () => finishIntro('Intro beendet. HardBase.FM startet.'));
+
     intro.addEventListener('playing', () => {
       if (introFinished) { intro.pause(); return; }
       introPanel.classList.add('is-playing');

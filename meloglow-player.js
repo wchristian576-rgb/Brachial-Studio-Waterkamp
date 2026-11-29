@@ -6,7 +6,7 @@
   const status = document.querySelector('#meloglow-status');
   if (!audio || !button || !status) return;
 
-  const stream = 'https://listen.technobase.fm/tunein-mp3';
+  const stream = 'https://electronic.ai-onair.com/radio.mp3';
   let connected = false;
   let attempt = 0;
   button.hidden = false;

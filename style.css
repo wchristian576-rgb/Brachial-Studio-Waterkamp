@@ -292,31 +292,10 @@ body:has(.intro-player:not([hidden])){padding-bottom:110px}
 .meloglow-status{font-size:12px;line-height:1.7;color:#c5c5c9;margin-top:12px;min-height:1.7em}
 @media(max-width:480px){.meloglow-content{padding:18px}.meloglow-actions{align-items:stretch;flex-direction:column}.meloglow-actions .button{width:100%}}
 
-/* Voluntary support: no external resources are loaded by this section. */
-.meloglow-support{margin-top:30px;padding:28px 22px 23px;border:1px solid #ed302d66;border-radius:12px;background:radial-gradient(ellipse at top,#ed302d17,transparent 75%),#161112;text-align:center}
-.meloglow-support-kicker{font-size:10px!important;letter-spacing:1.4px;font-weight:700;color:#ffaaa6!important}
-.meloglow-support h4{font-size:clamp(23px,4vw,31px);line-height:1.25;letter-spacing:normal;margin:12px 0}
-.meloglow-support>p{max-width:600px;margin:0 auto;color:#c6bfc1;font-size:13px;line-height:1.8}
-.meloglow-support-action{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
-.meloglow-support-arrow{width:84px;height:90px;fill:none;stroke:#ff4a43;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;animation:meloglow-support-point 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 9px #ed302d33)}
-.meloglow-support-button{min-height:56px;max-width:100%;padding:16px 26px;font-size:15px;border-radius:6px;box-shadow:0 6px 24px #ed302d26;white-space:normal;overflow-wrap:anywhere}
-.meloglow-support-button>span{font-size:21px;line-height:1}
-.meloglow-support .meloglow-support-footnote{font-size:10px;color:#aa989c;margin-top:15px}
-@keyframes meloglow-support-point{0%,100%{transform:translateY(-6px)}50%{transform:translateY(7px)}}
-@media(max-width:480px){.meloglow-support{padding:23px 14px}.meloglow-support-button{width:100%;padding-inline:14px;font-size:14px}.meloglow-support>p{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.meloglow-support-arrow{animation:none;transform:none}}
-
-.meloglow-support:hover .meloglow-support-arrow,.meloglow-support:focus-within .meloglow-support-arrow{animation-play-state:paused}
-
-/* Show voluntary support immediately below the header. */
-.support-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 38px;align-items:center;margin:24px auto;padding:22px 30px;text-align:left}
-.support-top-copy{min-width:0}
-.support-top h2{font-size:clamp(23px,2.6vw,32px);line-height:1.25;letter-spacing:normal;margin:9px 0}
-.support-top-copy>p{max-width:660px;font-size:13px;line-height:1.8;color:#c6bfc1;margin:0}
-.support-top .meloglow-support-action{margin:0;min-width:260px}
-.support-top .meloglow-support-arrow{width:70px;height:70px}
-.support-top .meloglow-support-footnote{grid-column:1/-1;max-width:none;margin:10px 0 0;font-size:10px}
-@media(max-width:680px){.support-top{grid-template-columns:1fr;gap:0;margin:16px auto;padding:20px 18px;text-align:center}.support-top-copy>p{font-size:12px}.support-top .meloglow-support-action{min-width:0;margin-top:6px}.support-top .meloglow-support-button{width:100%}.support-top .meloglow-support-footnote{margin-top:12px}.support-top .meloglow-support-arrow{width:74px;height:76px}}
+/* Amazon Music graphic in place of the former support section. */
+.amazon-music-banner{display:flex;justify-content:center;align-items:center;margin:24px auto;padding:10px 24px;min-height:132px;border:1px solid #45d6dd40;border-radius:12px;background:radial-gradient(ellipse at 50% 100%,#25d1da1f,transparent 70%),#101517;overflow:hidden}
+.amazon-music-graphic{display:block;width:min(100%,560px);height:auto;max-height:112px}
+@media(max-width:600px){.amazon-music-banner{margin:16px auto;padding:14px 12px;min-height:116px}.amazon-music-graphic{width:100%;min-height:88px}}
 
 .meloglow-listeners{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:13px 15px;margin:18px 0;border:1px solid #ed302d40;border-radius:8px;background:#ed302d0b;color:#fff;font-size:14px}
 .meloglow-listeners small{flex-basis:100%;font-size:10px;line-height:1.6;color:#aaa4a6}

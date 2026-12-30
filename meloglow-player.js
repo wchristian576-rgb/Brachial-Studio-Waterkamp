@@ -79,5 +79,8 @@
   audio.addEventListener('ended', () => {
     if (connected) disconnect('Der Stream wurde beendet. Du kannst das Radio erneut starten.');
   });
+  document.addEventListener('homepage-film:start', () => {
+    if (connected) disconnect('Radio getrennt. Das Musikvideo läuft.');
+  });
   window.addEventListener('pagehide', () => disconnect());
 })();

@@ -336,10 +336,10 @@ address strong{color:#dddde1;font-size:12px;font-weight:600}
 @media(max-width:1050px){:root{--header:116px}.site-header .brand-logo{width:168px;height:110px}}
 @media(max-width:680px){:root{--header:108px}.site-header .brand-logo{width:154px;height:102px}.homepage-film{margin-bottom:20px}.homepage-film-stage{border-radius:8px}.homepage-film-play{padding:10px 18px;gap:6px;font-size:14px}.film-play-icon{width:40px;height:40px;font-size:20px}.homepage-film-status{font-size:13px}}
 
-/* Amazon Music and video share one surrounding frame. */
-.amazon-music-with-film{flex-direction:column;max-width:920px;gap:12px;padding:12px 24px 18px;margin-bottom:32px}
-.amazon-music-with-film>.amazon-music-graphic{flex-shrink:0;max-height:106px}
-.amazon-music-with-film>.homepage-film{width:100%;max-width:840px;margin:0 auto}
-.amazon-music-with-film .homepage-film-stage{border-color:#45d6dd35;border-radius:8px}
-.amazon-music-with-film .homepage-film-status{margin:8px 0 0;text-align:center}
-@media(max-width:680px){.amazon-music-with-film{gap:4px;padding:8px 10px 12px;margin-bottom:20px}.amazon-music-with-film>.amazon-music-graphic{min-height:70px;max-height:88px}.amazon-music-with-film .homepage-film-status{font-size:12px}}
+/* The Brachial logo artwork is the surrounding video frame. */
+.homepage-film{max-width:920px;margin:0 auto 34px}
+.brachial-film-frame{position:relative;width:100%;aspect-ratio:3/2;isolation:isolate}
+.brachial-film-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.brachial-film-frame .homepage-film-stage{position:absolute;z-index:1;left:6.25%;top:21.3%;width:87.5%;height:69.1%;border:0;border-radius:0;aspect-ratio:auto}
+.homepage-film-status{text-align:center;margin:10px 12px 0}
+@media(max-width:680px){.homepage-film{margin-bottom:20px}.homepage-film-status{font-size:12px}.homepage-film-play{font-size:12px;padding:8px 14px}.film-play-icon{width:34px;height:34px;font-size:17px}}
